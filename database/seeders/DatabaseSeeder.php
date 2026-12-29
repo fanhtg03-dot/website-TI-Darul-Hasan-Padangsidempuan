@@ -6,20 +6,12 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        $this->call(JurusanSeeder::class);
-        $this->call(MapelSeeder::class);
-        $this->call(GuruSeeder::class);
-        $this->call(KelasSeeder::class);
-        $this->call(JadwalSeeder::class);
-        $this->call(SiswaSeeder::class);
-        $this->call(UserSeeder::class);
+        // Membuat akun administrator Darul Hasan
+        $this->call(AdminUserSeeder::class);
+
+        // Membuat pengaturan awal website
         $this->call(PengaturanSeeder::class);
     }
 }
