@@ -1,121 +1,164 @@
+# Website Sistem Informasi Sekolah Islam Terpadu Darul Hasan
 
-# Sistem Informasi Sekolah
+Website Sistem Informasi Sekolah Islam Terpadu Darul Hasan Padang Sidempuan dibangun menggunakan **Laravel 11** dan MySQL.
 
-Sistem informasi sekolah berbasis laravel 11 dengan template dashboard
-[Stisla](https://getstisla.com/)
-## Authors
+## Teknologi yang Digunakan
 
-- [Pascal Adnan](https://www.github.com/lacsapadnan)
+- PHP 8.2
+- Laravel 11
+- MySQL
+- Composer
+- XAMPP
+- Visual Studio Code
+- HTML, CSS, JavaScript, dan Bootstrap
 
+## Persyaratan Instalasi
 
-## Fitur
+Pastikan komputer sudah memiliki:
 
-- CRUD Jurusan
-- CRUD Mata Pelajaran
-- CRUD Guru
-- CRUD Kelas
-- CRUD User
-- CRUD Materi
-- CRUD Tugas & Jawaban
-- CRUD Jadwal Sekolah
+1. XAMPP dengan PHP 8.2.
+2. Composer.
+3. Visual Studio Code.
+4. Git.
 
+## Cara Instalasi
 
-## Screenshots
+### 1. Clone Repository
 
-![Login](https://i.ibb.co/QrvFVsq/download.png)
-
-![Dashboard](https://i.ibb.co/4Vvff5F/Screenshot-3.jpg)
-
-
-## Instalasi
-
-clone project atau download
+Buka terminal VS Code, kemudian jalankan:
 
 ```bash
-  git clone https://github.com/lacsapadnan/Sistem-Informasi-Sekolah.git
-  cd Sistem-Informasi-Sekolah
-  npm install
-  composer install
-  cp .env.example .env
+git clone https://github.com/fanhtg03-dot/website-TI-Darul-Hasan-Padangsidempuan.git
 ```
 
-Buka `.env` dan atur database anda
+Masuk ke folder proyek:
+
 ```bash
-  DB_PORT=3306
-  DB_DATABASE=laravel
-  DB_USERNAME=root
-  DB_PASSWORD=
+cd website-TI-Darul-Hasan-Padangsidempuan
 ```
 
-Install website
+### 2. Install Dependency Laravel
+
+Jalankan:
+
 ```bash
-  php artisan key:generate
-  php artisan migrate --seed
+composer install
 ```
 
-Jalankan website
+### 3. Membuat File Environment
+
+Salin file `.env.example` menjadi `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 4. Membuat Database
+
+1. Jalankan Apache dan MySQL melalui XAMPP.
+2. Buka phpMyAdmin melalui `http://localhost/phpmyadmin`.
+3. Buat database baru dengan nama:
+
+```text
+sekolah
+```
+
+4. Gunakan konfigurasi database berikut pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sekolah
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Mengatur Akun Administrator
+
+Buka file `.env`, kemudian atur:
+
+```env
+ADMIN_NAME="Administrator"
+ADMIN_EMAIL=admin@darulhasan.sch.id
+ADMIN_PASSWORD=ISI_PASSWORD_ADMIN
+```
+
+Ganti `ISI_PASSWORD_ADMIN` dengan password administrator yang diberikan secara pribadi oleh pengelola proyek.
+
+**Catatan:** Password administrator tidak dibagikan melalui repository GitHub.
+
+### 6. Membuat Application Key
+
+Jalankan:
+
 ```bash
-  php artisan serve
+php artisan key:generate
 ```
-## Default akun untuk testing
 
-Admin
+### 7. Menjalankan Migration dan Seeder
+
+Jalankan:
+
 ```bash
-  email : admin@mail.com
-  password : admin123
+php artisan migrate --seed
 ```
 
-Guru
+Perintah tersebut akan membuat tabel database dan mengisi pengaturan awal sekolah serta akun administrator.
+
+### 8. Menjalankan Website
+
+Jalankan:
+
 ```bash
-  email : budi@mail.com
-  password : budi123
-
-  email : gunawan@mail.com
-  password : gunawan123
+php artisan serve
 ```
 
-Siswa
-```bash
-  email : kevin@mail.com
-  password : kevin123
+Buka browser:
 
-  email : siska@mail.com
-  password : siska123
-```
-## Update Selanjutnya
-
-(Free Version)
-- Fitur Pengumuman Sekolah ✅
-- Role Orang tua (Lihat pengumpulan tugas) ✅
-- Pengaturan ✅
-
-(Premium Version)
-- Premium Template Metronic ✅
-- Fitur Absensi ✅
-- Fitur Kuis atau Ujian ✅
-- Fitur Tabungan Siswa ✅
-- Fitur Pembayaran Sekolah ✅
-- Payment Gateway (Midtrans, Xendit, Tripay, dll) ✅(Currently Xendit Integrated)
-- Role Orangtua (Lihat absensi, nilai) ✅
-- Fitur e-rapot ✅
-- Fitur nilai tugas ✅
-
-
-## DEMO PREMIUM
-
-https://sekolah.karsagroup.id
-
-Admin
-```bash
-  email : admin@mail.com
-  password : password
+```text
+http://127.0.0.1:8000
 ```
 
-## PEMBELIAN
+Halaman login administrator:
 
-~~Promo 10/10 Orang Pertama **500rb**~~
-Promo 15/20 Kloter Berikutnya **750rb**
+```text
+http://127.0.0.1:8000/login
+```
 
-Hubungi 
-- https://wa.me/6282244793613
-- http://instagram.com/lacsapadnan
+## Login Administrator
+
+| Keterangan | Informasi |
+|---|---|
+| Email | admin@darulhasan.sch.id |
+| Password | Diberikan secara pribadi oleh pengelola |
+
+## Fitur Website
+
+- Informasi profil sekolah.
+- Data guru dan siswa.
+- Pengumuman sekolah.
+- Berita sekolah.
+- Agenda sekolah.
+- Prestasi sekolah.
+- Kegiatan sekolah.
+- Galeri sekolah.
+- Penerimaan Peserta Didik Baru (PPDB).
+- Dashboard administrator.
+- Pengelolaan konten website.
+
+## Catatan
+
+- Jangan membagikan file `.env` ke GitHub.
+- Setiap pengguna harus membuat database lokal sendiri.
+- Setiap pengguna harus membuat `APP_KEY` sendiri.
+- Gunakan password administrator yang diberikan secara pribadi.
+- Jangan menjalankan `php artisan migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus seluruh tabel.
+
+## Repository
+
+GitHub: https://github.com/fanhtg03-dot/website-TI-Darul-Hasan-Padangsidempuan
+
+---
+
+**Dikembangkan untuk Sekolah Islam Terpadu Darul Hasan Padang Sidempuan.**
