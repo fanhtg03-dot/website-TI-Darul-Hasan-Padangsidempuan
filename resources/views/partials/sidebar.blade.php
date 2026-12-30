@@ -1,10 +1,10 @@
 <div class="main-sidebar">
     <aside id="sidebar-wrapper">
-        <div class="sidebar-brand mt-3">
+        <div class="sidebar-brand mt-3 school-sidebar-brand">
             <img src="{{ asset(optional($pengaturan)->logo ?? 'default-logo.png') }}" alt="Logo Sekolah"
-                style="width: 50px">
+                class="school-sidebar-logo">
 
-            <a href="">
+            <a href="{{ route('admin.dashboard') }}" class="school-sidebar-name">
                 {{ optional($pengaturan)->name ?? config('app.name') }}
             </a>
         </div>
